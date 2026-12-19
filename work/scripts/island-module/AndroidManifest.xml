@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.projectki.islandposition"
+    android:versionCode="2"
+    android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+    <application android:label="Ki Dynamic Island Position">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="Adjusts the Xiaomi Dynamic Island position for POCO F4." />
+        <meta-data android:name="xposedminversion" android:value="82" />
+    </application>
+</manifest>

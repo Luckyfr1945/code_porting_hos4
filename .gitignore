@@ -1,0 +1,30 @@
+# Ignore everything by default; allowlist only source code & docs
+/*
+!/.gitignore
+!/GUIDE_PORTING_HOS4_MUNCH.md
+!/README.md
+
+!/work/
+/work/*
+!/work/scripts/
+!/work/recovery-package/
+/work/recovery-package/*
+!/work/recovery-package/install.sh
+!/work/recovery-package/README-ID.txt
+!/work/recovery-package/META-INF/
+
+# Never commit binaries, archives, keys, or caches
+*.zip
+*.img
+*.zst
+*.apk
+*.so
+*.bin
+*.pem
+*.der
+*.key
+*.keystore
+*.jks
+__pycache__/
+*.pyc
+.DS_Store

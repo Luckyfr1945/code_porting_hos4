@@ -1,0 +1,18 @@
+#!/sbin/sh
+# TWRP shell-updater bootstrap. Work only in our own temporary directory.
+ZIPFILE=$3
+OUTFD=$2
+TMPBASE=/tmp/ki-hos4-installer.$$
+bootstrap_abort() {
+  echo "ui_print ERROR: $1" > "/proc/self/fd/$OUTFD"
+  echo "ui_print" > "/proc/self/fd/$OUTFD"
+  exit 1
+}
+[ -f "$ZIPFILE" ] || bootstrap_abort "ZIP file not found."
+mkdir -p "$TMPBASE" || bootstrap_abort "Failed creating temp dir."
+if ! unzip -o "$ZIPFILE" bin/busybox bin/zstd install.sh build.env images/SHA256SUMS cts/core_annotator.fb -d "$TMPBASE" >/dev/null 2>&1; then
+  rm -rf "$TMPBASE"
+  bootstrap_abort "Failed extracting installer."
+fi
+chmod 755 "$TMPBASE/bin/busybox" "$TMPBASE/bin/zstd" || bootstrap_abort "Failed setting binary permissions."
+exec "$TMPBASE/bin/busybox" sh "$TMPBASE/install.sh" "$OUTFD" "$ZIPFILE" "$TMPBASE"
